@@ -34,8 +34,11 @@ CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get(
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.auth",
+    "django.contrib.staticfiles",
+
     "rest_framework",
     "rest_framework.authtoken",
+
     "transit",
 ]
 MIDDLEWARE = [
@@ -63,7 +66,14 @@ def _database():
         return {"ENGINE": "django.db.backends.sqlite3", "NAME": unquote(p.path[1:]) or ":memory:"}
     raise ImproperlyConfigured("Unsupported DATABASE_URL scheme: %s" % p.scheme)
 
-
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 DATABASES = {"default": _database()}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 AUTH_PASSWORD_VALIDATORS = [
@@ -81,6 +91,7 @@ WHITENOISE_INDEX_FILE = True
 WHITENOISE_AUTOREFRESH = DEBUG
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
