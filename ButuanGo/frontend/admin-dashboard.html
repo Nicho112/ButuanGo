@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ButuanGo | Administration</title>
+<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css"></head>
+<body class="role-admin">
+<div class="login-screen" id="login"><form class="login-card" id="loginForm" autocomplete="on">
+<span class="brand-mark grid-display"><img src="assets/vendor/leaflet/images/BUTUANGO.png" alt="ButuanGo logo"></span></span><h1>Staff sign-in</h1><p>Authorized DATSCO, CTTMD/LTFRB and administrative staff only.</p>
+<label for="lu">USERNAME</label><input id="lu" name="username" autocomplete="username" required>
+<label for="lp">PASSWORD</label><input id="lp" name="password" type="password" autocomplete="current-password" required>
+<div id="loginErr" class="banner-err hidden" role="alert"></div>
+<button class="primary-btn full" id="loginBtn" style="margin-top:18px;padding:12px" type="submit">Sign in</button>
+<p style="margin:14px 0 0;font-size:10px"></form></div>
+
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="user-dashboard.html">
+            <span class="brand-mark">
+              <img src="assets/vendor/leaflet/images/BUTUANGO.png" alt="ButuanGo logo">
+            </span>
+            <span>
+              <strong>ButuanGo</strong>
+              <small>ADMIN PORTAL</small>
+            </span>
+          </a>
+<div class="side-label">MANAGEMENT</div><nav class="nav" aria-label="Management">
+<button class="nav-link active" data-view="dashboard"><span>▦</span> Admin Overview</button>
+<button class="nav-link" data-view="routes"><span>⇄</span> Route Management</button>
+<button class="nav-link" data-view="stops"><span>⌖</span> Stops &amp; Terminals</button>
+<button class="nav-link" data-view="fares"><span>₱</span> Fare Matrix</button>
+<button class="nav-link" data-view="destinations"><span>◇</span> Destinations</button></nav>
+<div class="side-label admin-label">SYSTEM</div><nav class="nav" aria-label="System">
+<button class="nav-link" data-view="tools"><span>✓</span> Routing &amp; Accuracy</button>
+<button class="nav-link" data-view="audit"><span>≡</span> Audit Log</button>
+<button class="nav-link adminOnly hidden" data-view="staff"><span>☺</span> Staff Accounts</button></nav>
+<div class="sidebar-bottom"><div class="profile"><div class="avatar" id="avatar">–</div><div><strong id="whoName">Not signed in</strong><small id="whoRole">–</small></div><button class="mini-btn" id="logout" style="margin-left:auto" title="Sign out">Sign out</button></div></div></aside>
+
+<main class="main"><header class="topbar"><button class="mobile-menu" id="menu" aria-label="Menu">☰</button><div class="crumb">ButuanGo <span>/</span><strong id="crumb">Admin Overview</strong></div><div class="top-actions"><span class="service-pill"><i></i> Staff workspace</span></header>
+<div id="roBanner" class="banner-warn hidden" style="margin-top:16px">You have <strong>read-only</strong> access (CTTMD / LTFRB). Contact an administrator to change records.</div>
+
+<section class="view active-view" id="view-dashboard"><div class="page-title"><div class="eyebrow">SYSTEM MANAGEMENT</div><h1>Administration dashboard</h1><p>Manage the commuter information published by ButuanGo.</p></div>
+<div class="admin-banner"><div><strong>Welcome to ButuanGo Administration</strong><p>Maintain verified route, stop, fare and destination information for commuters.</p></div><span class="admin-lock">▣ STAFF WORKSPACE</span></div>
+<div class="admin-kpis" id="kpis"></div>
+<div class="admin-content-grid"><section class="panel"><div class="panel-heading"><div><span class="eyebrow">DATA WORKSPACE</span><h2>Manage system records</h2></div></div><div class="quick-actions"><button data-goto="routes">⇄<br><br>Manage routes</button><button data-goto="stops">⌖<br><br>Manage stops &amp; terminals</button><button data-goto="fares">₱<br><br>Update fare matrix</button><button data-goto="destinations">◇<br><br>Manage destinations</button></div>
+<h2 style="margin-top:22px">Recent activity</h2><div id="recent"></div></section>
+<section class="panel"><span class="eyebrow">ADMIN CHECKLIST</span><h2>Before publishing data</h2>
+<div class="activity-item"><b>01 · Validate route details</b>Confirm official DATSCO routes and service coverage.</div>
+<div class="activity-item"><b>02 · Verify stop locations</b>Check boarding, alighting and transfer points, then tick “Verified”.</div>
+<div class="activity-item"><b>03 · Approve fare matrix</b>Use current approved fare information.</div>
+<div class="activity-item"><b>04 · Test the route engine</b>Use Routing &amp; Accuracy to compare results with real trips.</div>
+<div id="unverified" class="banner-warn" style="margin-top:12px"></div></section></div></section>
+
+<section class="view" id="view-routes"><div class="page-title"><div class="eyebrow">NETWORK DATA</div><h1>Route management</h1><p>Create routes, set their stop sequence and archive routes that are no longer served.</p></div>
+<div class="panel admin-table-panel"><div class="table-toolbar"><div><h2>Route records</h2><p>Archived routes are hidden from commuters and from route finding.</p></div><button class="primary-btn editOnly" id="addRoute">＋ Add route</button></div><div class="table-scroll"><table><thead><tr><th>CODE</th><th>ROUTE NAME</th><th>AVG SPEED</th><th>STOPS</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="routeRows"></tbody></table></div></div></section>
+
+<section class="view" id="view-stops"><div class="page-title"><div class="eyebrow">LOCATION DATA</div><h1>Stops &amp; terminals</h1><p>Maintain boarding, alighting and transfer locations.</p></div>
+<div class="panel admin-table-panel"><div class="table-toolbar"><div><h2>Stop records</h2><p>Click the map in the form to set exact coordinates.</p></div><button class="primary-btn editOnly" id="addStop">＋ Add stop</button></div>
+<div class="filter-row"><input id="stopQ" placeholder="Search stops…" aria-label="Search stops"></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>STOP NAME</th><th>TYPE</th><th>COORDINATES</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="stopRows"></tbody></table></div></div></section>
+
+<section class="view" id="view-fares"><div class="page-title"><div class="eyebrow">FARE DATA</div><h1>Fare matrix</h1><p>Maintain approved fares between boarding and alighting points.</p></div>
+<div class="panel admin-table-panel"><div class="table-toolbar"><div><h2>Fare records</h2><p>If a leg has no row, the system falls back to a labelled formula estimate.</p></div><button class="primary-btn editOnly" id="addFare">＋ Add fare</button></div>
+<div class="filter-row"><select id="fareRoute" aria-label="Route"><option value="">All routes</option></select><input id="fareQ" placeholder="Search stop name…" aria-label="Search fares"></div>
+<div class="table-scroll"><table><thead><tr><th>ROUTE</th><th>BOARDING</th><th>ALIGHTING</th><th>PASSENGER</th><th>FARE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="fareRows"></tbody></table></div><div class="pager" id="farePager"></div></div></section>
+
+<section class="view" id="view-destinations"><div class="page-title"><div class="eyebrow">DIRECTORY DATA</div><h1>Destination management</h1><p>Maintain destination names, categories and map locations.</p></div>
+<div class="panel admin-table-panel"><div class="table-toolbar"><div><h2>Destination records</h2><p>Each destination is linked to its nearest boarding point.</p></div><button class="primary-btn editOnly" id="addDestination">＋ Add destination</button></div><div class="table-scroll"><table><thead><tr><th>ID</th><th>DESTINATION</th><th>CATEGORY</th><th>NEAREST STOP</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="destinationRows"></tbody></table></div></div></section>
+
+<section class="view" id="view-tools"><div class="page-title"><div class="eyebrow">EVALUATION</div><h1>Routing &amp; accuracy</h1><p>Rebuild the route graph and measure route-match rate, fare and travel-time error against real trips.</p></div>
+<div class="panel"><h2>Route graph</h2><p class="muted-note" id="graphInfo" style="font-size:11px;margin:8px 0 12px"></p><button class="primary-btn editOnly" id="rebuild">Rebuild graph snapshot</button></div>
+<div class="panel" style="margin-top:14px"><h2>Accuracy test</h2><p class="muted-note" style="font-size:11px;line-height:1.7;margin:8px 0 10px">One trip per line: <code>origin | destination | passenger type | expected routes | actual fare | actual minutes</code>. Origin/destination: a destination or stop name, or <code>lat, lng</code>. Expected routes are separated by <code>;</code> (e.g. <code>R-01;R-10</code>). Everything after the destination is optional.</p>
+<textarea class="acc-box" id="accIn" spellcheck="false" placeholder="Butuan City Hall | Langihan Public Market | Regular | R-01 | 15 | 12"></textarea>
+<div style="margin-top:10px"><button class="primary-btn" id="accRun">Run accuracy test</button></div><div id="accOut"></div></div></section>
+
+<section class="view" id="view-audit"><div class="page-title"><div class="eyebrow">ACCOUNTABILITY</div><h1>Audit log</h1><p>Who changed what, and when.</p></div><div class="panel admin-table-panel"><div class="filter-row"><input id="auditQ" placeholder="Search…" aria-label="Search audit log"></div><div class="table-scroll"><table><thead><tr><th>WHEN</th><th>STAFF</th><th>ACTION</th><th>ENTITY</th><th>DETAIL</th></tr></thead><tbody id="auditRows"></tbody></table></div><div class="pager" id="auditPager"></div></div></section>
+
+<section class="view" id="view-staff"><div class="page-title"><div class="eyebrow">ACCESS CONTROL</div><h1>Staff accounts</h1><p>Admin Staff manage everything; DATSCO staff edit route data; CTTMD / LTFRB staff have read-only access.</p></div><div class="panel admin-table-panel"><div class="table-toolbar"><div><h2>Accounts</h2><p>Passwords are stored hashed (PBKDF2).</p></div><button class="primary-btn" id="addStaff">＋ Add staff</button></div><div class="table-scroll"><table><thead><tr><th>USERNAME</th><th>ROLE</th><th>ACTIVE</th><th>LAST LOGIN</th><th>ACTION</th></tr></thead><tbody id="staffRows"></tbody></table></div></div></section>
+<footer class="footer"><span>© 2026 ButuanGo · Staff portal</span><span>Map data © OpenStreetMap contributors, © CARTO</span></footer>
+<div class="toast" id="toast" role="status"></div><div id="modalRoot"></div>
+<script src="assets/vendor/leaflet/leaflet.js"></script><script src="assets/admin.js"></script></body></html>

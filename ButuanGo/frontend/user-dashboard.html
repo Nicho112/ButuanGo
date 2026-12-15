@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ButuanGo | Commuter Dashboard</title>
+<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css"></head>
+<body class="role-user">
+<aside class="sidebar" id="sidebar">
+    <a class="brand" href="user-dashboard.html">
+        <span class="brand-mark">
+          <img src="assets/vendor/leaflet/images/BUTUANGO.png" alt="ButuanGo logo">
+        </span>
+        <span>
+          <strong>ButuanGo</strong>
+          <small>COMMUTER PORTAL</small>
+        </span>
+      </a>
+<div class="side-label">COMMUTER</div><nav class="nav" aria-label="Main">
+<button class="nav-link active" data-view="home"><span>⌂</span> My Dashboard</button>
+<button class="nav-link" data-view="planner"><span>⌖</span> Plan a Trip</button>
+<button class="nav-link" data-view="routes"><span>⇄</span> DATSCO Routes</button>
+<button class="nav-link" data-view="places"><span>◇</span> Destinations</button>
+</nav>
+<div class="sidebar-bottom"><div class="help-card"><div class="help-icon">?</div><strong>Travel with confidence</strong><p>Check route information before starting your journey.</p><button id="help">How it works →</button></div>
+<div class="profile"><div class="avatar">G</div><div><strong>Guest commuter</strong><small>No sign-in needed</small></div><span class="online-dot"></span></div></div>
+</aside>
+<main class="main"><header class="topbar"><button class="mobile-menu" id="menu" aria-label="Menu">☰</button><div class="crumb">ButuanGo <span>/</span><strong id="crumb">User Dashboard</strong></div><div class="top-actions"><span class="service-pill"><i></i> Commuter</span></header>
+<div id="apiError" class="banner-err hidden" role="alert"></div>
+<div id="dataBanner" class="banner-warn hidden" style="margin-top:16px"><strong>Sample data.</strong> The routes, stops, fares and travel times shown are demonstration placeholders and have not been verified by DATSCO. Do not rely on them for real trips.</div>
+
+<section class="view active-view" id="view-home">
+<div class="welcome-row"><div><div class="eyebrow">COMMUTER DASHBOARD</div><h1>Where to next, <span>commuter?</span></h1><p class="subhead">Find DATSCO routes and plan your trip around Butuan City.</p></div><div class="date-chip"><span class="sun">☀</span><span><strong>Butuan City</strong><small>Public transport guide</small></span></div></div>
+<div class="stats-grid">
+<article class="stat-card"><div class="stat-top">ROUTES <span class="stat-icon blue">⇄</span></div><strong id="st-routes">–</strong><p>Active DATSCO routes</p></article>
+<article class="stat-card"><div class="stat-top">BOARDING POINTS <span class="stat-icon green">⌖</span></div><strong id="st-stops">–</strong><p>Stops and terminals</p></article>
+<article class="stat-card"><div class="stat-top">DESTINATIONS <span class="stat-icon orange">◇</span></div><strong id="st-dests">–</strong><p>Places in the directory</p></article>
+<article class="stat-card"><div class="stat-top">FARE RECORDS <span class="stat-icon purple">₱</span></div><strong id="st-fares">–</strong><p>Fare matrix entries</p></article></div>
+<div class="content-grid"><section class="panel planner-panel"><div class="panel-heading"><div><span class="eyebrow">PLAN YOUR JOURNEY</span><h2>Find a DATSCO route</h2></div><span class="step-badge">QUICK PLAN</span></div>
+<div class="field-wrap"><label for="origin">FROM</label><div class="input-line"><span class="pin-dot origin-dot"></span><input id="origin" list="places" placeholder="Starting point" autocomplete="off"></div><div class="field-divider"></div><label for="destination">TO</label><div class="input-line"><span class="pin-dot dest-dot"></span><input id="destination" list="places" placeholder="Where are you going?" autocomplete="off"></div><datalist id="places"></datalist></div>
+<div class="planner-options"><button class="text-button" id="locate">◎ Use my location</button><span>DATSCO public transport</span></div>
+<button class="primary-btn full" id="search">Find my route <span>→</span></button><p class="fine-print">Fare and time are estimates from the fare matrix and average route speeds. No real-time vehicle tracking.</p></section>
+<section class="panel map-panel"><div class="map-head"><div><span class="eyebrow">CITY EXPLORER</span><h2>DATSCO network map</h2></div></div><div id="map"></div><div class="map-legend"><span><i class="legend-dot"></i> Boarding point</span><span><i class="legend-line"></i> DATSCO route</span></div></section></div>
+<div class="bottom-grid"><section class="panel"><div class="panel-heading"><div><span class="eyebrow">NETWORK</span><h2>Available route groups</h2></div><button class="subtle-btn" data-goto="routes">View all →</button></div><div class="route-chips" id="routeChips"></div><p class="muted-note">Confirm actual stops and service with official operator information.</p></section>
+<section class="panel"><span class="eyebrow">QUICK LINKS</span><h2>Explore ButuanGo</h2><div class="user-shortcuts"><button data-goto="planner">Plan a trip</button><button data-goto="routes">Browse routes</button><button data-goto="places">Find destinations</button></div></section></div></section>
+
+<section class="view" id="view-planner"><div class="page-title"><div class="eyebrow">COMMUTER TOOLS</div><h1>Plan a Trip</h1><p>Choose where you are and where you are going. You can also click the map.</p></div>
+<div class="panel"><div class="planner-layout"><div class="route-form-panel">
+<label for="origin2">ORIGIN</label><input id="origin2" list="places" placeholder="Place, stop, or lat, lng" autocomplete="off">
+<div class="row-actions"><button class="chip-btn" id="locate2">◎ My location</button><button class="chip-btn" id="pickO">⌖ Pick on map</button></div>
+<label for="destination2">DESTINATION</label><input id="destination2" list="places" placeholder="Enter destination" autocomplete="off">
+<div class="row-actions"><button class="chip-btn" id="pickD">⌖ Pick on map</button><button class="chip-btn" id="swap">⇅ Swap</button></div>
+<label for="ptype">PASSENGER TYPE</label><select class="sel" id="ptype"><option>Regular</option><option>Student</option><option>Senior</option><option>PWD</option></select>
+<button class="primary-btn full" id="search2" style="margin-top:16px">Calculate route →</button>
+<div id="result2" class="route-result" aria-live="polite"></div>
+<div id="nearbyBox" class="route-result hidden"><span class="eyebrow">NEAREST BOARDING POINTS</span><ul class="nearby-list" id="nearbyList"></ul></div>
+</div><div><div id="map2"></div><p class="map-hint" id="mapHint">Tip: use “Pick on map”, then click the map to set a point.</p></div></div></div></section>
+
+<section class="view" id="view-routes"><div class="page-title"><div class="eyebrow">DATSCO NETWORK</div><h1>Route directory</h1><p>Active DATSCO routes, their stops and average speeds.</p></div><div class="route-list" id="routeCards"></div></section>
+
+<section class="view" id="view-places"><div class="page-title"><div class="eyebrow">DISCOVER YOUR AREA</div><h1>Destinations</h1><p>Barangays, terminals, markets, schools and other points of interest served by DATSCO.</p></div>
+<div class="panel"><div class="directory-tools"><div class="directory-search"><span>⌕</span><input id="filter" placeholder="Search destinations..." aria-label="Search destinations"></div><select class="sel" id="catFilter" aria-label="Category"><option value="">All categories</option></select></div><div class="directory-grid" id="placesGrid"></div></div></section>
+<footer class="footer"><span>© 2026 ButuanGo · Commuter portal</span><span>Map data © OpenStreetMap contributors</span></footer></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/vendor/leaflet/leaflet.js"></script><script src="assets/user.js"></script></body></html>
